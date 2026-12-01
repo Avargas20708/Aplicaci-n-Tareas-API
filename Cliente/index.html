@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cliente Ajax para gestionar tareas con una Web API ASP.NET Core.">
+<title>Gestor de tareas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer>
+</script>
+</head>
+<body>
+<header>
+<div class="brand">
+<span class="brand-icon" aria-hidden="true">✓</span>
+<div class="brand-copy">
+<span class="brand-title">Tareas</span>
+<span class="brand-tagline">Organice su trabajo</span>
+</div>
+</div>
+</header>
+<main>
+<div class="heading">
+<div>
+<p class="eyebrow brand-quote">La planificación estratégica es el arte de transformar sueños en realidades</p>
+<h1>Su espacio de tareas</h1>
+<p class="subtitle">Cree, actualice y complete sus pendientes en un solo lugar.</p>
+</div>
+<span id="connectionStatus" class="badge disconnected" role="status" aria-live="polite" aria-atomic="true">Sin conexión</span>
+</div>
+<section class="connection" aria-labelledby="connectionTitle">
+<div>
+<h2 id="connectionTitle">Acceso a la API</h2>
+<p>Indique el token.</p>
+</div>
+<form id="connectForm">
+<label for="token">Token de acceso</label>
+<div class="connection-controls">
+<input type="password" id="token" autocomplete="off" placeholder="Indique el siguiente token" required minlength="16" maxlength="200">
+<button type="submit" id="connectButton">Conectar</button>
+<button type="button" id="disconnectButton" class="secondary" disabled>Desconectar</button>
+</div>
+<span class="hint token-hint">Configure ApiSecurity__Token para obtener su token.</span>
+</form>
+</section>
+<div id="message" class="message" role="status" aria-live="polite" hidden>
+</div>
+<div class="stats" aria-label="Resumen de tareas">
+<div>
+<span>Total</span>
+<strong id="total">0</strong>
+</div>
+<div>
+<span>Pendientes</span>
+<strong id="pending">0</strong>
+</div>
+<div>
+<span>Completadas</span>
+<strong id="completed">0</strong>
+</div>
+</div>
+<div class="workspace">
+<section class="panel editor">
+<p class="eyebrow" id="editorMode">NUEVA TAREA</p>
+<h2 id="formTitle">¿Qué necesita hacer?</h2>
+<form id="taskForm" novalidate>
+<fieldset id="taskFields" disabled>
+<div class="field">
+<label for="title">Título <span aria-hidden="true">*</span>
+</label>
+<input id="title" name="title" maxlength="120" required aria-describedby="titleHint titleCount" placeholder="Indique su tarea">
+<div class="field-meta">
+<span class="hint" id="titleHint">Obligatorio, máximo 120 caracteres.</span>
+<span class="counter" id="titleCount">0 / 120</span>
+</div>
+</div>
+<div class="field">
+<label for="description">Descripción</label>
+<textarea id="description" name="description" maxlength="2000" rows="5" aria-describedby="descriptionHint descriptionCount" placeholder="Agregue detalles o indicaciones">
+</textarea>
+<div class="field-meta">
+<span class="hint" id="descriptionHint">Opcional, máximo 2000 caracteres.</span>
+<span class="counter" id="descriptionCount">0 / 2000</span>
+</div>
+</div>
+<label class="check">
+<input id="isCompleted" type="checkbox">Esta tarea ya está completada</label>
+<div class="form-actions">
+<button type="submit" id="saveButton">Crear tarea</button>
+<button type="button" id="cancelButton" class="secondary" hidden>Cancelar edición</button>
+</div>
+</fieldset>
+</form>
+</section>
+<section class="panel list" aria-labelledby="listTitle">
+<div class="list-heading">
+<div>
+<p class="eyebrow">SU PLAN DE TRABAJO</p>
+<h2 id="listTitle">Tareas registradas</h2>
+</div>
+<button id="refreshButton" type="button" class="secondary" disabled>Actualizar lista</button>
+</div>
+<div class="filters">
+<label for="search">Buscar<input id="search" type="search" placeholder="Título o descripción" disabled>
+</label>
+<label for="filter">Estado<select id="filter" disabled>
+<option value="all">Todas</option>
+<option value="pending">Pendientes</option>
+<option value="completed">Completadas</option>
+</select>
+</label>
+</div>
+<p id="resultsCount" class="results-count"></p>
+<p id="empty" class="empty">Conecte con la API para consultar sus tareas.</p>
+<div class="table-wrapper">
+<table id="tasksTable" hidden>
+<thead>
+<tr>
+<th scope="col">Tarea</th>
+<th scope="col">Estado</th>
+<th scope="col">Acciones</th>
+</tr>
+</thead>
+<tbody id="taskRows">
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer>Programación Avanzada</footer>
+<dialog id="deleteDialog" aria-labelledby="deleteHeading">
+<h2 id="deleteHeading">¿Eliminar esta tarea?</h2>
+<p id="deleteTitle">
+</p>
+<p class="hint">La eliminación es definitiva.</p>
+<div class="form-actions">
+<button id="confirmDelete" class="danger" type="button">Eliminar definitivamente</button>
+<button id="cancelDelete" class="secondary" type="button">Cancelar</button>
+</div>
+</dialog>
+</body>
+</html>
